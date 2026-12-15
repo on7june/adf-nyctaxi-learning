@@ -37,9 +37,7 @@ Orchestrated by a master pipeline with a Tumbling Window trigger.
 
 ## Run evidence
 ![Tumbling Window](tumbling-window.JPG)
-
 ![Trigger config](trigger-config.JPG)
-
 ![Aggregate Row Counts](agg-row-counts.JPG)
 
 ## Issues hit and how I handled them
@@ -60,3 +58,4 @@ Azure Data Factory, Azure Synapse Analytics (Dedicated SQL Pool), Azure SQL Data
 ## Author
 
 M. Saravanan, Senior Data Engineer (SSIS, Azure Data Factory), Chennai
+https://www.linkedin.com/in/sarvanjonty/
