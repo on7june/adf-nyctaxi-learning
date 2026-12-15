@@ -36,9 +36,9 @@ Orchestrated by a master pipeline with a Tumbling Window trigger.
 - **Target tables:** ROUND_ROBIN distribution in Synapse
 
 ## Run evidence
-![Tumbling Window](tumbling-window.JPG)
-![Trigger config](trigger-config.JPG)
-![Aggregate Row Counts](agg-row-counts.JPG)
+![Tumbling Window](docs/tumbling-window.JPG)
+![Trigger config](docs/trigger-config.JPG)
+![Aggregate Row Counts](docs/agg-row-counts.JPG)
 
 ## Issues hit and how I handled them
 
