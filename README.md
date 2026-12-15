@@ -36,7 +36,7 @@ Orchestrated by a master pipeline with a Tumbling Window trigger.
 - **Target tables:** ROUND_ROBIN distribution in Synapse
 
 ## Run evidence
-
+![Trigger config](trigger-config.JPG)
 
 
 ## Issues hit and how I handled them
