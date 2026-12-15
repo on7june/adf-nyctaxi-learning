@@ -1,0 +1,101 @@
+{
+	"name": "20261021_CondSplit",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SalesData",
+						"type": "DatasetReference"
+					},
+					"name": "CountrySalesData"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "AzureSqlTableSales",
+						"type": "DatasetReference"
+					},
+					"name": "SalesIndia"
+				},
+				{
+					"dataset": {
+						"referenceName": "AzureSqlTableGermany",
+						"type": "DatasetReference"
+					},
+					"name": "SalesGermany"
+				},
+				{
+					"dataset": {
+						"referenceName": "AzureSqlTableUSA",
+						"type": "DatasetReference"
+					},
+					"name": "SalesUSA"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SplitByCountry"
+				},
+				{
+					"name": "sortsales"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          Country as string,",
+				"          Company as string,",
+				"          Month as string,",
+				"          Sale2018 as string,",
+				"          Sale2019 as string,",
+				"          Sale2020 as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> CountrySalesData",
+				"CountrySalesData split(Country==\"India\",",
+				"     Country==\"Germany\" && toInteger(Sale2018)>0,",
+				"     Country==\"United States\" && toInteger(Sale2018)>0 && toInteger(Sale2019)>0 && toInteger(Sale2020)>0,",
+				"     disjoint: false) ~> SplitByCountry@(India, Germany, UnitedStates, Ignore)",
+				"SplitByCountry@UnitedStates sort(desc(Sale2018, true),",
+				"     desc(Sale2019, true),",
+				"     desc(Sale2020, true)) ~> sortsales",
+				"SplitByCountry@India sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     truncate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> SalesIndia",
+				"SplitByCountry@Germany sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     truncate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> SalesGermany",
+				"sortsales sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     truncate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> SalesUSA"
+			]
+		}
+	}
+}

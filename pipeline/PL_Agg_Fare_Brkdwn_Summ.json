@@ -1,0 +1,56 @@
+{
+	"name": "PL_Agg_Fare_Brkdwn_Summ",
+	"properties": {
+		"activities": [
+			{
+				"name": "Fare Breakdown Summary",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "SELECT \n    tv.Vendor_id,\n    SUM(fd.fare_amount) AS total_fare,\n    SUM(fd.surcharge) AS total_surcharge,\n    SUM(fd.mta_tax) AS total_mta_tax,\n    SUM(fd.tip_amount) AS total_tips,\n    SUM(fd.tolls_amount) AS total_tolls\nFROM dbo.FareDetails fd\nJOIN dbo.TripVendor tv ON fd.medallion = tv.medallion\nGROUP BY tv.Vendor_id",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"allowCopyCommand": true
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "db_dwh_staging_file",
+							"type": "LinkedServiceReference"
+						}
+					},
+					"parallelCopies": 1,
+					"dataIntegrationUnits": 4
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_Src_AzureSQL_Fare_Brkdwn_Summ",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_Sink_Synapse_Fare_Brkdwn_Summ",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-12-15T06:34:29Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

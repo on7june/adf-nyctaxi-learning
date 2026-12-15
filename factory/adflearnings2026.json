@@ -1,0 +1,16 @@
+{
+	"name": "adflearnings2026",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "southeastasia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "6c505820-2971-4755-8e6c-60c5658f9f6f",
+		"tenantId": "52292d18-5442-4189-a242-bd0e20e15099"
+	}
+}

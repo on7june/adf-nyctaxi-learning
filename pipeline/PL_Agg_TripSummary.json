@@ -1,0 +1,56 @@
+{
+	"name": "PL_Agg_TripSummary",
+	"properties": {
+		"activities": [
+			{
+				"name": "TripSummary",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "SELECT \n    td.medallion,\n    tv.Vendor_id,\n    tv.hack_license,\n    td.passenger_count,\n    td.trip_time_in_secs,\n    td.trip_distance,\n    fd.fare_amount,\n    fd.tip_amount,\n    fd.tolls_amount,\n    p.payment_type,\n    p.total_amount,\n    tl.pickup_latitude,\n    tl.pickup_longitude,\n    tl.dropoff_latitude,\n    tl.dropoff_longitude\nFROM dbo.TripDetails td\nJOIN dbo.FareDetails fd ON td.medallion = fd.medallion\nJOIN dbo.Payment p ON td.medallion = p.medallion\nJOIN dbo.TripLocation tl ON td.medallion = tl.medallion\nJOIN dbo.TripVendor tv ON td.medallion = tv.medallion",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"allowCopyCommand": true
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "Stg_TripSummary",
+							"type": "LinkedServiceReference"
+						}
+					},
+					"parallelCopies": 1,
+					"dataIntegrationUnits": 4
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_Src_AzureSQL_TripSummary",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_Sink_Synapse_TripSummary",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-12-15T06:45:14Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

@@ -1,0 +1,42 @@
+{
+	"name": "DS_Sink_Synapse_Trip_Dist_Analys",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Synapse_NYCTaxiDW",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Vendor_id",
+				"type": "varchar"
+			},
+			{
+				"name": "avg_distance",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "max_distance",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "avg_trip_time_secs",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "avg_passengers",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Agg_TripDistance"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

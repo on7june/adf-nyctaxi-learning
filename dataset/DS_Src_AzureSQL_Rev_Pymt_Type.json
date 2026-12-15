@@ -1,0 +1,13 @@
+{
+	"name": "DS_Src_AzureSQL_Rev_Pymt_Type",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_NYCTaxi",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

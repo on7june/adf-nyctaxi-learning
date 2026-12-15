@@ -1,0 +1,13 @@
+{
+	"name": "DS_Src_AzureSQL_Fare_Brkdwn_Summ",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_NYCTaxi",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

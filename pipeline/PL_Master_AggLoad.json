@@ -1,0 +1,96 @@
+{
+	"name": "PL_Master_AggLoad",
+	"properties": {
+		"description": "Master Package",
+		"activities": [
+			{
+				"name": "EXE_FareBreakdownSummary",
+				"description": "PL_Agg_Fare_Brkdwn_Summ",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Agg_Fare_Brkdwn_Summ",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "EXE_RevenuePaymentType",
+				"description": "PL_Agg_Rev_Pymt_Type",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Agg_Rev_Pymt_Type",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "EXE_RevenueVendor",
+				"description": "PL_Agg_Rev_Vendor",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Agg_Rev_Vendor",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "EXE_TripDistanceAnalysis",
+				"description": "PL_Agg_Trip_Dist_Analys",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Agg_Trip_Dist_Analys",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "EXE_TripSummary",
+				"description": "PL_Agg_TripSummary",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Agg_TripSummary",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-12-15T06:34:30Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

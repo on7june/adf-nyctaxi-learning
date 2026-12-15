@@ -1,0 +1,13 @@
+{
+	"name": "DS_Src_AzureSQL_Trip_Dist_Analys",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_NYCTaxi",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

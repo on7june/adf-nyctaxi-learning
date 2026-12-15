@@ -1,0 +1,17 @@
+{
+	"name": "AzureSqlTableGermany",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Conn_SQL_AzureSQLDBFree",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "tbl_sales_germany"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

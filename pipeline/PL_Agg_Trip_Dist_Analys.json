@@ -1,0 +1,56 @@
+{
+	"name": "PL_Agg_Trip_Dist_Analys",
+	"properties": {
+		"activities": [
+			{
+				"name": "Trip Distance Analysis",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "SELECT \n    tv.Vendor_id,\n    AVG(td.trip_distance) AS avg_distance,\n    MAX(td.trip_distance) AS max_distance,\n    AVG(td.trip_time_in_secs) AS avg_trip_time_secs,\n    AVG(td.passenger_count) AS avg_passengers\nFROM dbo.TripDetails td\nJOIN dbo.TripVendor tv ON td.medallion = tv.medallion\nGROUP BY tv.Vendor_id",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"allowCopyCommand": true
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "Stg_Trip_Dtl_analys",
+							"type": "LinkedServiceReference"
+						}
+					},
+					"parallelCopies": 1,
+					"dataIntegrationUnits": 4
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_Src_AzureSQL_Trip_Dist_Analys",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_Sink_Synapse_Trip_Dist_Analys",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-11-23T16:39:23Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

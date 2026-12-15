@@ -1,0 +1,89 @@
+{
+	"name": "DS_Sink_Synapse_TripSummary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Synapse_NYCTaxiDW",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "medallion",
+				"type": "char"
+			},
+			{
+				"name": "Vendor_id",
+				"type": "varchar"
+			},
+			{
+				"name": "hack_license",
+				"type": "char"
+			},
+			{
+				"name": "passenger_count",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "trip_time_in_secs",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "trip_distance",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "fare_amount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "tip_amount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "tolls_amount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "payment_type",
+				"type": "varchar"
+			},
+			{
+				"name": "total_amount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "pickup_latitude",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "pickup_longitude",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "dropoff_latitude",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "dropoff_longitude",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Agg_TripSummary"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

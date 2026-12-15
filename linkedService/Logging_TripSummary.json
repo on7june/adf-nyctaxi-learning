@@ -1,0 +1,12 @@
+{
+	"name": "Logging_TripSummary",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"connectionString": "DefaultEndpointsProtocol=https;AccountName=sqlschoolaccount;EndpointSuffix=core.windows.net;",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDg4NTY5MDFCLTU1QUEtNEQzRi04QTgxLUM0NDIxMEEwMEVDQl83ZTdiOThjMy02MmM0LTQ5ZjktYjZiZC1kNDFiYmQ3Zjk3MGEiDQp9"
+		}
+	}
+}

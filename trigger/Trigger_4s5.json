@@ -1,0 +1,25 @@
+{
+	"name": "Trigger_4s5",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "DB_Upsert_DWH",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Hour",
+				"interval": 24,
+				"startTime": "2026-10-20T14:13:00Z",
+				"endTime": "2026-10-21T14:13:00Z",
+				"timeZone": "UTC"
+			}
+		}
+	}
+}

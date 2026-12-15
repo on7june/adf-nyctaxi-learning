@@ -1,0 +1,47 @@
+{
+	"name": "DS_Sink_Synapse_Fare_Brkdwn_Summ",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Synapse_NYCTaxiDW",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Vendor_id",
+				"type": "varchar"
+			},
+			{
+				"name": "total_fare",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "total_surcharge",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "total_mta_tax",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "total_tips",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "total_tolls",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Agg_FareBreakdown"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
